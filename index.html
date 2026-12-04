@@ -9,19 +9,103 @@
     <meta name="theme-color" content="#10251f" />
     <link rel="icon" href="data:," />
     <title>元素狂潮</title>
-    <script type="module" crossorigin src="./assets/index-D9u6AFIl.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DAVtZlOC.css">
+    <script type="module" crossorigin src="./assets/index-JCG0LlJn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D0V1rEEq.css">
   </head>
   <body>
     <main class="game" aria-labelledby="game-title">
-      <div class="game-surface" id="game-surface"></div>
-      <header class="game-title">
-        <h1 id="game-title">元素狂潮</h1>
+      <div class="game-surface" id="game-surface">
+        <div class="joystick" id="joystick" aria-hidden="true" hidden>
+          <span class="joystick-thumb"></span>
+        </div>
+      </div>
+
+      <header class="game-hud" id="hud" hidden>
+        <div class="game-heading">
+          <h1 id="game-title">元素狂潮</h1>
+          <button
+            class="pause-button"
+            id="pause"
+            type="button"
+            aria-label="暂停"
+          >
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="experience-row">
+          <span id="level">Lv. 1</span>
+          <progress
+            id="experience"
+            aria-label="升级经验"
+            max="2"
+            value="0"
+          ></progress>
+        </div>
+        <div class="combat-stats">
+          <time id="elapsed" aria-label="存活时间">00:00</time>
+          <span id="kills">击败 0</span>
+          <span class="health">
+            <progress
+              id="health"
+              aria-label="生命"
+              max="100"
+              value="100"
+            ></progress>
+            <span id="health-value">100</span>
+          </span>
+        </div>
       </header>
-      <footer class="game-controls">
-        <p id="game-instructions">按住画面拖动圆点</p>
+
+      <aside class="debug-panel" id="debug" aria-label="战斗调试" hidden>
+        <output id="debug-stats" aria-live="off"></output>
+        <output
+          id="debug-position"
+          aria-label="玩家坐标"
+          aria-live="off"
+        ></output>
+        <div class="debug-controls">
+          <button id="debug-spawn" type="button">刷 300 只小果冻</button>
+          <button id="debug-upgrade" type="button">立即升级</button>
+          <label for="debug-speed">倍速</label>
+          <select id="debug-speed">
+            <option value="0.5">×0.5</option>
+            <option value="1" selected>×1</option>
+            <option value="2">×2</option>
+            <option value="5">×5</option>
+          </select>
+        </div>
+      </aside>
+
+      <footer class="game-controls" id="controls" hidden>
+        <div class="weapon">
+          <span class="weapon-icon" aria-hidden="true"></span>
+          <span id="weapon-name"></span>
+          <span class="weapon-auto">自动</span>
+        </div>
+        <p id="game-instructions">
+          拖动屏幕移动<span class="keyboard-hint"> · WASD / 方向键</span>
+        </p>
       </footer>
-      <p class="game-message" id="game-message" role="status" hidden></p>
+
+      <section class="game-overlay" id="overlay" aria-label="本局操作" hidden>
+        <div
+          class="overlay-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="overlay-title"
+        >
+          <h2 id="overlay-title"></h2>
+          <p class="overlay-summary" id="overlay-summary"></p>
+          <div class="upgrade-cards" id="upgrade-cards" hidden></div>
+          <button
+            class="primary-button"
+            id="overlay-action"
+            type="button"
+            hidden
+          ></button>
+        </div>
+      </section>
+      <p class="game-message" id="game-message" role="status">正在加载战斗…</p>
     </main>
   </body>
 </html>
