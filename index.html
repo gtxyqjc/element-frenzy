@@ -9,13 +9,14 @@
     <meta name="theme-color" content="#10251f" />
     <link rel="icon" href="data:," />
     <title>元素狂潮</title>
-    <script type="module" crossorigin src="./assets/index-Bo7-2xqe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CXF-D9Z9.css">
+    <script type="module" crossorigin src="./assets/index-DL8KDhfX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CbOUG27P.css">
   </head>
   <body>
     <main class="game" aria-labelledby="game-title">
       <div class="game-surface" id="game-surface">
         <div class="arena-grid" aria-hidden="true"></div>
+        <div class="arena-hurt" aria-hidden="true"></div>
         <div class="joystick" id="joystick" aria-hidden="true" hidden>
           <span class="joystick-thumb"></span>
         </div>
@@ -99,6 +100,14 @@
           <h2 id="overlay-title"></h2>
           <p class="overlay-summary" id="overlay-summary"></p>
           <div class="upgrade-cards" id="upgrade-cards" hidden></div>
+          <div class="feedback-options" id="feedback-options" hidden>
+            <label
+              ><input id="sound-enabled" type="checkbox" checked />音效</label
+            >
+            <label
+              ><input id="shake-enabled" type="checkbox" checked />震屏</label
+            >
+          </div>
           <button
             class="primary-button"
             id="overlay-action"
